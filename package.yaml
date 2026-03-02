@@ -1,0 +1,65 @@
+name:                elastic-hashtables
+version:             0.1.0.0
+synopsis:            Elastic and funnel hash tables with optimal probe complexity
+description:         Implementation of algorithms from "Optimal Bounds for Open Addressing Without Reordering" (Farach-Colton, Krapivin, Kuszmaul, 2025). Provides FunnelHashTable with O(log²(1/δ)) worst-case probes and ElasticHashTable with O(1) amortized probes.
+homepage:            https://github.com/githubuser/elastic-hashtables#readme
+license:             BSD-3-Clause
+author:              Author name here
+maintainer:          example@example.com
+copyright:           2026 Author name here
+category:            Data
+extra-source-files:
+- README.md
+- CHANGELOG.md
+
+dependencies:
+- base >= 4.7 && < 5
+- hashable >= 1.3
+- primitive >= 0.7
+- deepseq >= 1.4
+
+ghc-options:
+- -Wall
+- -Wcompat
+- -Widentities
+- -Wincomplete-record-updates
+- -Wincomplete-uni-patterns
+- -Wmissing-export-lists
+- -Wmissing-home-modules
+- -Wpartial-fields
+- -Wredundant-constraints
+
+library:
+  source-dirs: src
+  exposed-modules:
+  - Data.HashTable.ST.Elastic
+  - Data.HashTable.ST.Funnel
+  - Data.HashTable.IO.Elastic
+  - Data.HashTable.IO.Funnel
+
+tests:
+  elastic-hashtables-test:
+    source-dirs: test
+    main: Main.hs
+    dependencies:
+    - elastic-hashtables
+    - containers
+    - tasty
+    - tasty-hunit
+    - tasty-quickcheck
+
+benchmarks:
+  elastic-hashtables-bench:
+    source-dirs: bench
+    main: Main.hs
+    dependencies:
+    - elastic-hashtables
+    - hashtables
+    - tasty-bench
+    - random
+    ghc-options:
+    - -O2
+    - -rtsopts
+    - '"-with-rtsopts=-A32m -T"'
+
+github: githubuser/elastic-hashtables
